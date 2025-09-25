@@ -1,5 +1,27 @@
-
 class Dimensions {
+
+  static double fontSizeHeader = 16;
+  static double fontSizeTextLarge = 14;
+  static double fontSizeTextMedium = 12;
+  static double fontSizeTextSmall = 10;
+  static double fontSizeTitle = 25;
+  static double fontSizeSubTitle = 20;
+  static double fontSizeAppBarTitle = 16;
+  static double fontSizeAppBarSubTitle = 12;
+  static double scaffoldPaddingSizeFourteen = 14;
+  static double scaffoldPaddingSizeTwenty = 20;
+  static double loginPaddingSize = 16;
+  static double cardPaddingSizeTwelve = 12;
+  static double containerPaddingSizeFourteen = 14;
+
+  static double backButtonSize = 18;
+  static double iconSize = 20;
+  static double textFieldIconSize = 15;
+  static double trailingIconSize = 15;
+  static double bottomNavBarIconSize = 25;
+  static double bottomNavBarIconSize2 = 22;
+  static double drawerIconSize = 16;
+  static double drawerIconSize2 = 14;
   static double fontSizeTen = 10;
   static double fontSizeTwelve = 12;
   static double fontSizeThirteen = 13;

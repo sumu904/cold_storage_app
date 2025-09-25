@@ -4,9 +4,7 @@ import 'package:crop_track/features/screens/home/empty_token/screen/empty_token_
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../common/list/dolil_list.dart';
-import '../../../common/widgets/custom_button.dart';
 import '../../../common/widgets/drawer_menu.dart';
-import '../../../routes/routes_name.dart';
 import '../../../utils/app_color.dart';
 import '../../../utils/dimensions.dart';
 import '../../../utils/styles.dart';
@@ -27,7 +25,7 @@ class HomeScreen extends StatelessWidget {
         child: Column(
           children: [
             ClipRRect(
-              borderRadius: const BorderRadius.only(
+              borderRadius: BorderRadius.only(
                 bottomLeft: Radius.circular(30),
                 bottomRight: Radius.circular(30),
               ),
@@ -48,7 +46,7 @@ class HomeScreen extends StatelessWidget {
                           onPressed: () {
                             _scaffoldKey.currentState!.openDrawer();
                           },
-                          icon: Icon(Icons.menu, color: AppColor.navyBlue),
+                          icon: Icon(Icons.menu, color: AppColor.navyBlue,size: Dimensions.iconSize,),
                         ),
                         SizedBox(width: 10),
                         Expanded(
@@ -58,7 +56,7 @@ class HomeScreen extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: kanitSemibold.copyWith(
                               color: AppColor.navyBlue,
-                              fontSize: Dimensions.fontSizeTwenty,
+                              fontSize: Dimensions.fontSizeHeader,
                             ),
                           ),
                         ),
@@ -68,28 +66,17 @@ class HomeScreen extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 30),
-            /*CustomButton(
-              onTap: () {
-                Get.toNamed(RoutesName.tokenEntryScreen);
-              },
-              text: 'Token Entry',
-              width: double.infinity,
-              height: 50,
-              textSize: Dimensions.fontSizeEighteen,
-            ),*/
-            // After the CustomButton and SizedBox
-            const SizedBox(height: 20),
+            SizedBox(height: 30),
 
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                padding: EdgeInsets.symmetric(horizontal: Dimensions.scaffoldPaddingSizeFourteen,vertical: Dimensions.scaffoldPaddingSizeFourteen),
                 child: GridView.builder(
                   itemCount: dolilData.length,
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
-                    crossAxisSpacing: 16,
-                    mainAxisSpacing: 16,
+                    crossAxisSpacing: 15,
+                    mainAxisSpacing: 20,
                   ),
                   itemBuilder: (context, index) {
                     final dolil = dolilData[index];
@@ -111,7 +98,7 @@ class HomeScreen extends StatelessWidget {
                         child: Center(
                           child: Text(
                             dolil["title"],
-                            style: kanitBold.copyWith(fontSize: Dimensions.fontSizeEighteen,color: AppColor.navyBlue),
+                            style: kanitBold.copyWith(fontSize: Dimensions.fontSizeTextLarge,color: AppColor.navyBlue),
                             textAlign: TextAlign.center,
                           ),
                         ),

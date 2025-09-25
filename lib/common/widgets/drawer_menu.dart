@@ -23,27 +23,67 @@ class _DrawerMenuState extends State<DrawerMenu> {
             children: [
               ListTile(
                 onTap: () {
-                  //Navigator.of(context).push(MaterialPageRoute(builder: (context)=>HomePage()));
+
                 },
-                leading: Icon(Icons.headphones, size: 22,color: AppColor.navyBlue,),
-                title: Text("Help Line", style: kanitSemibold.copyWith(fontSize: Dimensions.fontSizeSixteen,fontWeight: FontWeight.w700,color: AppColor.navyBlue)),
+                leading: Icon(
+                  Icons.headphones,
+                  size: Dimensions.drawerIconSize,
+                  color: AppColor.navyBlue,
+                ),
+                title: Text(
+                  "Help Line",
+                  style: kanitSemibold.copyWith(
+                    fontSize: Dimensions.fontSizeTextLarge,
+                    color: AppColor.navyBlue,
+                  ),
+                ),
               ),
               ListTile(
                 onTap: () {},
-                leading: Icon(Icons.settings_outlined, size: 22,color: AppColor.navyBlue,),
-                title: Text("Settings", style: kanitSemibold.copyWith(fontSize: Dimensions.fontSizeSixteen,fontWeight: FontWeight.w700,color: AppColor.navyBlue)),
+                leading: Icon(
+                  Icons.settings_outlined,
+                  size: Dimensions.drawerIconSize,
+                  color: AppColor.navyBlue,
+                ),
+                title: Text(
+                  "Settings",
+                  style: kanitSemibold.copyWith(
+                    fontSize: Dimensions.fontSizeTextLarge,
+                    color: AppColor.navyBlue,
+                  ),
+                ),
               ),
               ListTile(
                 onTap: () {},
-                leading: Icon(Icons.lock_open_outlined, size: 22,color: AppColor.navyBlue,),
-                title: Text("Change Password", style: kanitSemibold.copyWith(fontSize: Dimensions.fontSizeSixteen,fontWeight: FontWeight.w700,color: AppColor.navyBlue)),
+                leading: Icon(
+                  Icons.lock_open_outlined,
+                  size: Dimensions.drawerIconSize,
+                  color: AppColor.navyBlue,
+                ),
+                title: Text(
+                  "Change Password",
+                  style: kanitSemibold.copyWith(
+                    fontSize: Dimensions.fontSizeTextLarge,
+                    color: AppColor.navyBlue,
+                  ),
+                ),
               ),
               ListTile(
                 onTap: () {
                   userController.logout();
                 },
-                leading: Icon(Icons.logout, size: 22,color: AppColor.navyBlue,),
-                title: Text("Log out", style: kanitSemibold.copyWith(fontSize: Dimensions.fontSizeSixteen,fontWeight: FontWeight.w700,color: AppColor.navyBlue)),
+                leading: Icon(
+                  Icons.logout,
+                  size: Dimensions.drawerIconSize,
+                  color: AppColor.navyBlue,
+                ),
+                title: Text(
+                  "Log out",
+                  style: kanitSemibold.copyWith(
+                    fontSize: Dimensions.fontSizeTextLarge,
+                    color: AppColor.navyBlue,
+                  ),
+                ),
               ),
             ],
           ),

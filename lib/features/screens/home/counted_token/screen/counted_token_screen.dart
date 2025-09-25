@@ -27,12 +27,13 @@ class CountedTokenScreen extends StatelessWidget {
           icon: Icon(
             Icons.arrow_back_ios_new_outlined,
             color: AppColor.navyBlue,
+            size: Dimensions.backButtonSize,
           ),
         ),
         title: Text(
           'Counted Token',
           style: kanitBold.copyWith(
-            fontSize: Dimensions.fontSizeTwenty,
+            fontSize: Dimensions.fontSizeAppBarTitle,
             color: AppColor.navyBlue,
           ),
         ),
@@ -41,8 +42,8 @@ class CountedTokenScreen extends StatelessWidget {
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: Dimensions.paddingSizeTwelve,
-            vertical: Dimensions.paddingSizeTwenty,
+            horizontal: Dimensions.scaffoldPaddingSizeFourteen,
+            vertical: Dimensions.scaffoldPaddingSizeFourteen,
           ),
           child: Column(
             children: [
@@ -52,7 +53,7 @@ class CountedTokenScreen extends StatelessWidget {
                 icon: Icons.search,
                 iconColor: AppColor.navyBlue,
                 textColor: AppColor.navyBlue.withOpacity(0.81),
-                textSize: Dimensions.fontSizeSixteen,
+                textSize: Dimensions.fontSizeTextLarge,
                 enabledBorderColor: AppColor.navyBlue,
                 focusedBorderColor: AppColor.navyBlue,
                 errorBorderColor: AppColor.primaryRed,
@@ -71,7 +72,7 @@ class CountedTokenScreen extends StatelessWidget {
                       child: Text(
                         'No Counted Tokens Found',
                         style: kanitRegular.copyWith(
-                          fontSize: Dimensions.fontSizeSixteen,
+                          fontSize: Dimensions.fontSizeTextLarge,
                           color: AppColor.navyBlue,
                         ),
                       ),
@@ -79,12 +80,11 @@ class CountedTokenScreen extends StatelessWidget {
                   }else {
                     // Show Grid of filtered tokens
                     return GridView.builder(
-                      padding: const EdgeInsets.all(12),
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2, // Adjust based on desired columns
-                        crossAxisSpacing: 18,
-                        mainAxisSpacing: 18,
-                        childAspectRatio: 1.1, // Adjust aspect ratio as needed
+                          crossAxisSpacing: 20,
+                          mainAxisSpacing: 20,
+                          childAspectRatio: 1.3 // Adjust aspect ratio as needed
                       ),
                       itemCount: controller.filteredTokens.length,
                       itemBuilder: (context, index) {
@@ -96,18 +96,18 @@ class CountedTokenScreen extends StatelessWidget {
                         return Container(
                           decoration: BoxDecoration(
                             color: AppColor.skyBlue,
-                            border: Border.all(
+                          /*  border: Border.all(
                               color: AppColor.navyBlue.withOpacity(0.4),
                               width: 1.5,
-                            ),
+                            ),*/
                             borderRadius: BorderRadius.circular(12),
-                            boxShadow: [
+                            /*boxShadow: [
                               BoxShadow(
                                 color: Colors.grey.withOpacity(0.2),
                                 spreadRadius: 2,
                                 blurRadius: 5,
                               ),
-                            ],
+                            ],*/
                           ),
                           padding:  EdgeInsets.all(Dimensions.paddingSizeTen),
                           child: Column(
@@ -115,21 +115,21 @@ class CountedTokenScreen extends StatelessWidget {
                             children: [
                               Image.asset(
                                 "assets/images/registered.png",
-                                height: 55,
-                                width: 55,
+                                height: 40,
+                                width: 40,
                               ),
                                SizedBox(height: 15),
                               Text(
                                 'Token: $tokenNo',textAlign: TextAlign.center,
                                 style: kanitSemibold.copyWith(
-                                  fontSize: Dimensions.fontSizeFifteen,
+                                  fontSize: Dimensions.fontSizeTextLarge,
                                   color: AppColor.navyBlue,
                                 ),
                               ),
                               Text(
                                 'No of Sack: $xsack',
                                 style: kanitSemibold.copyWith(
-                                  fontSize: Dimensions.fontSizeFourteen,
+                                  fontSize: Dimensions.fontSizeTextMedium,
                                   color: AppColor.navyBlue.withOpacity(0.81),
                                 ),
                               ),

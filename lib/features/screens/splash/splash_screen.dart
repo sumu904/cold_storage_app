@@ -54,14 +54,14 @@ class _SplashScreenState extends State<SplashScreen> {
                         children: [
                           Image.asset(
                             'assets/images/cold-storage.png',
-                            height: 40,
-                            width: 50,
+                            height: 30,
+                            width: 40,
                           ),
                           const SizedBox(width: 10),
                           Text(
                             'Crop Track',
                             style: kanitBold.copyWith(
-                              fontSize: Dimensions.fontSizeThirty,
+                              fontSize: Dimensions.fontSizeTitle,
                               color: AppColor.borderColor,
                             ),
                           ),
@@ -72,7 +72,7 @@ class _SplashScreenState extends State<SplashScreen> {
                         'The product is yours but our responsibility is to arrange for its safe storage.',
                         textAlign: TextAlign.center,
                         style: kanitSemibold.copyWith(
-                          fontSize: Dimensions.fontSizeEighteen,
+                          fontSize: Dimensions.fontSizeTextLarge,
                           color: AppColor.navyBlue,
                         ),
                       ),

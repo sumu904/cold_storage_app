@@ -70,8 +70,8 @@ class CustomTextField extends StatelessWidget {
     final inputDecoration = InputDecoration(
       hintText: hint,
       hintStyle: kanitSemibold.copyWith(
-          color: textColor, fontSize: Dimensions.fontSizeSixteen),
-      prefixIcon: Icon(icon, size: 20, color: iconColor),
+          color: textColor, fontSize: Dimensions.fontSizeTextMedium),
+      prefixIcon: Icon(icon, size: Dimensions.textFieldIconSize, color: iconColor),
       suffixIcon: isPasswordField
           ? IconButton(
         icon: Icon(
@@ -79,39 +79,36 @@ class CustomTextField extends StatelessWidget {
               ? Icons.visibility_off
               : Icons.visibility,
           color: iconColor,
+          size: Dimensions.textFieldIconSize,
         ),
         onPressed: () => hidePassword?.toggle(),
       )
           : null,
       border: InputBorder.none,
-      contentPadding:
-      EdgeInsets.symmetric(vertical: Dimensions.paddingSizeTwelve),
+      contentPadding: EdgeInsets.symmetric(vertical: Dimensions.paddingSizeTwelve),
       enabledBorder: border,
       focusedBorder: focusedBorder,
       errorBorder: errorBorder,
       focusedErrorBorder: focusedErrorBorder,
     );
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeTwelve),
-      child: isPasswordField
-          ? Obx(() => TextFormField(
-        controller: controller,
-        obscureText: hidePassword?.value ?? false,
-        style: kanitSemibold.copyWith(
-            color: textColor,
-            fontSize: textSize ?? Dimensions.fontSizeSixteen),
-        decoration: inputDecoration,
-        validator: validator,
-      ))
-          : TextFormField(
-        controller: controller,
-        style: kanitSemibold.copyWith(
-            color: textColor,
-            fontSize: textSize ?? Dimensions.fontSizeSixteen),
-        decoration: inputDecoration,
-        validator: validator,
-      ),
+    return isPasswordField
+        ? Obx(() => TextFormField(
+      controller: controller,
+      obscureText: hidePassword?.value ?? false,
+      style: kanitSemibold.copyWith(
+          color: textColor,
+          fontSize: textSize ?? Dimensions.fontSizeTextLarge),
+      decoration: inputDecoration,
+      validator: validator,
+    ))
+        : TextFormField(
+      controller: controller,
+      style: kanitSemibold.copyWith(
+          color: textColor,
+          fontSize: textSize ?? Dimensions.fontSizeTextLarge),
+      decoration: inputDecoration,
+      validator: validator,
     );
   }
 }

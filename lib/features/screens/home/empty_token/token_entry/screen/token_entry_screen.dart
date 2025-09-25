@@ -33,12 +33,12 @@ class TokenEntryScreen extends StatelessWidget {
         backgroundColor: AppColor.skyBlue,
         leading: IconButton(
           onPressed: () => Get.back(),
-          icon: Icon(Icons.arrow_back_ios_new_outlined, color: AppColor.navyBlue),
+          icon: Icon(Icons.arrow_back_ios_new_outlined, color: AppColor.navyBlue,size: Dimensions.backButtonSize,),
         ),
         title: Text(
           'Token Entry',
           style: kanitBold.copyWith(
-            fontSize: Dimensions.fontSizeTwenty,
+            fontSize: Dimensions.fontSizeAppBarTitle,
             color: AppColor.navyBlue,
           ),
         ),
@@ -46,8 +46,8 @@ class TokenEntryScreen extends StatelessWidget {
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: Dimensions.paddingSizeTwenty,
-          vertical: Dimensions.paddingSizeTwentyFive,
+          horizontal: Dimensions.scaffoldPaddingSizeFourteen,
+          vertical: Dimensions.scaffoldPaddingSizeTwenty,
         ),
         child: Form(
           key: _formKey,
@@ -55,8 +55,8 @@ class TokenEntryScreen extends StatelessWidget {
             children: [
               Container(
                 padding: EdgeInsets.symmetric(
-                  horizontal: Dimensions.paddingSizeFifteen,
-                  vertical: Dimensions.paddingSizeTwenty,
+                  horizontal: Dimensions.containerPaddingSizeFourteen,
+                  vertical: Dimensions.containerPaddingSizeFourteen,
                 ),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(15),
@@ -68,7 +68,7 @@ class TokenEntryScreen extends StatelessWidget {
                     Text(
                       'Token No: $tokenNo',
                       style: kanitSemibold.copyWith(
-                        fontSize: Dimensions.fontSizeTwenty,
+                        fontSize: Dimensions.fontSizeTextLarge,
                         color: AppColor.navyBlue,
                       ),
                     ),
@@ -85,6 +85,7 @@ class TokenEntryScreen extends StatelessWidget {
                           ? SpinKitPulse(color: AppColor.navyBlue)
                           : CustomButton(
                         text: "Submit Token",
+                        textSize: Dimensions.fontSizeTextMedium,
                         color: AppColor.navyBlue,
                         textColor: AppColor.white,
                         width: 150,
@@ -101,7 +102,7 @@ class TokenEntryScreen extends StatelessWidget {
                                   child: Text(
                                     "Entry Confirmation",
                                     style: kanitBold.copyWith(
-                                      fontSize: Dimensions.fontSizeTwenty,
+                                      fontSize: Dimensions.fontSizeHeader,
                                       color: AppColor.navyBlue,
                                     ),
                                   ),
@@ -113,7 +114,7 @@ class TokenEntryScreen extends StatelessWidget {
                                     Text(
                                       "Token No: $tokenNo",
                                       style: kanitSemibold.copyWith(
-                                        fontSize: Dimensions.fontSizeSixteen,
+                                        fontSize: Dimensions.fontSizeTextLarge,
                                         color: AppColor.grey3,
                                       ),
                                     ),
@@ -121,7 +122,7 @@ class TokenEntryScreen extends StatelessWidget {
                                     Text(
                                       "No of Sack: ${tokenController.noOfBags.text}",
                                       style: kanitSemibold.copyWith(
-                                        fontSize: Dimensions.fontSizeSixteen,
+                                        fontSize: Dimensions.fontSizeTextLarge,
                                         color: AppColor.grey3,
                                       ),
                                     ),
@@ -132,7 +133,7 @@ class TokenEntryScreen extends StatelessWidget {
                                     onPressed: () => Get.back(),
                                     child: Text("Cancel",
                                         style: kanitBold.copyWith(
-                                            fontSize: Dimensions.fontSizeFourteen,
+                                            fontSize: Dimensions.fontSizeTextSmall,
                                             color: AppColor.primaryRed)),
                                   ),
                                   TextButton(
@@ -161,7 +162,7 @@ class TokenEntryScreen extends StatelessWidget {
                                     child: Text(
                                       "Confirm",
                                       style: kanitBold.copyWith(
-                                        fontSize: Dimensions.fontSizeFourteen,
+                                        fontSize: Dimensions.fontSizeTextSmall,
                                         color: AppColor.navyBlue,
                                       ),
                                     ),
@@ -185,228 +186,6 @@ class TokenEntryScreen extends StatelessWidget {
 }
 
 
-/*Widget buildSearchableDropdown(String label, List<String> items,
-    RxnString selectedValue,
-    {bool required = false,
-      String? defaultValue,
-      Function(String)? onSelected,
-      bool allowAdd = false}) {
-  // allowAdd default to false
-  return Obx(() {
-    if (selectedValue.value == null && defaultValue != null) {
-      selectedValue.value = defaultValue;
-    }
-
-    TextEditingController controller =
-    TextEditingController(text: selectedValue.value ?? "");
-
-    return TextFormField(
-      controller: controller,
-      readOnly: true,
-      style: kanitSemibold.copyWith(
-        fontSize: Dimensions.fontSizeFourteen, // Ensure text is not bold
-      ),
-      // Prevent manual typing
-      onTap: () {
-        showSearchDialog(
-          label,
-          items,
-          selectedValue,
-          controller,
-          onSelected,
-          allowAdd, // Pass allowAdd dynamically
-        );
-      },
-      decoration: InputDecoration(
-        errorText: null,
-        errorStyle:
-        kanitRegular.copyWith(fontSize: Dimensions.fontSizeTen),
-        labelText: label,
-        labelStyle: kanitRegular.copyWith(
-          fontSize: Dimensions.fontSizeFourteen,
-          color: (required &&
-              (selectedValue.value == null || selectedValue.value!.isEmpty))
-              ? AppColor.primaryRed
-              : AppColor.black, // or any color you want for filled state
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            width: 1.5,
-            color: (required &&
-                (selectedValue.value == null || selectedValue.value!.isEmpty))
-                ? AppColor.primaryRed
-                : AppColor.navyBlue,
-          ),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            width: 1.5,
-            color: (required &&
-                (selectedValue.value == null || selectedValue.value!.isEmpty))
-                ? AppColor.primaryRed
-                : AppColor.navyBlue,
-          ),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(width: 1.5, color: AppColor.primaryRed),
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(width: 1.5, color: AppColor.primaryRed),
-        ),
-        contentPadding: EdgeInsets.symmetric(
-            horizontal: Dimensions.paddingSizeTwelve,
-            vertical: Dimensions.paddingSizeFourteen),
-        suffixIcon: Icon(Icons.arrow_drop_down,
-            color: AppColor.green), // Dropdown icon
-      ),
-      validator: required
-          ? (value) {
-        if (value == null || value.isEmpty) {
-          return 'This field is required'; // Error message when the field is empty
-        }
-        return null; // No error
-      }
-          : null,
-    );
-  });
-}
-
-void showSearchDialog(String label,
-    List<String> items,
-    RxnString selectedValue,
-    TextEditingController controller,
-    Function(String)? onSelected,
-    bool allowAdd, // Accept allowAdd parameter
-    ) {
-  TextEditingController searchController = TextEditingController();
-  RxList<String> filteredItems = items.obs;
-  RxBool isNewItem = false.obs;
-
-  Get.dialog(
-    Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text("Select $label",
-                style: kanitRegular.copyWith(
-                    fontSize: Dimensions.fontSizeEighteen,
-                    color: AppColor.navyBlue)),
-            SizedBox(height: 10),
-
-            // 🔍 Search Field
-            TextField(
-              controller: searchController,
-              decoration: InputDecoration(
-                prefixIcon: Icon(Icons.search, color: AppColor.navyBlue),
-                hintText: allowAdd ? "Search or add..." : "Search...",
-                hintStyle: kanitSemibold.copyWith(
-                    fontSize: Dimensions.fontSizeSixteen,
-                    color: AppColor.navyBlue),
-                focusedBorder: OutlineInputBorder(
-                    borderSide: BorderSide(width: 1.5, color: AppColor.green),
-                    borderRadius: BorderRadius.circular(12)),
-                enabledBorder: OutlineInputBorder(
-                    borderSide:
-                    BorderSide(width: 1.5, color: AppColor.navyBlue),
-                    borderRadius: BorderRadius.circular(12)),
-              ),
-              onChanged: (query) {
-                filteredItems.value = items
-                    .where((item) =>
-                    item.toLowerCase().contains(query.toLowerCase()))
-                    .toList();
-
-                // Show "Add" button only if allowed and item is new
-                isNewItem.value = allowAdd &&
-                    query.isNotEmpty &&
-                    !items.contains(query.trim());
-              },
-            ),
-            SizedBox(height: 10),
-
-            // 📋 Search Result List
-            Obx(() =>
-                Container(
-                  height: 200,
-                  child: filteredItems.isNotEmpty
-                      ? ListView.separated(
-                    itemCount: filteredItems.length,
-                    separatorBuilder: (_, __) => Divider(),
-                    itemBuilder: (context, index) {
-                      return ListTile(
-                        title: Text(
-                          filteredItems[index],
-                          style: kanitRegular.copyWith(
-                              fontSize: Dimensions.fontSizeFourteen,
-                              color: AppColor.navyBlue),
-                        ),
-                        onTap: () {
-                          selectedValue.value = filteredItems[index];
-                          if (onSelected != null) {
-                            onSelected(filteredItems[index]);
-                          }
-                          Get.back();
-                        },
-                      );
-                    },
-                  )
-                      : Center(child: Text("No matches found")),
-                )),
-
-            Obx(() =>
-            isNewItem.value
-                ? ElevatedButton.icon(
-              onPressed: () {
-                String newItem = searchController.text;
-                if (newItem.isNotEmpty) {
-                  items.add(newItem);
-                  selectedValue.value = newItem;
-                  if (onSelected != null) {
-                    onSelected(newItem);
-                  }
-                  Get.back();
-                }
-              },
-              icon: Icon(Icons.add, color: AppColor.white),
-              label: Text(
-                "Add",
-                style: kanitRegular.copyWith(
-                    fontSize: Dimensions.fontSizeFourteen,
-                    color: AppColor.white),
-              ),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColor.navyBlue,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8)),
-              ),
-            )
-                : SizedBox()),
-
-            SizedBox(
-              height: 10,
-            ),
-
-            CustomButton(
-                onTap: () => Get.back(),
-                text: "OK",
-                textColor: AppColor.primaryBlue,
-                color: AppColor.navyBlue,
-                width: 80),
-          ],
-        ),
-      ),
-    ),
-  );
-}*/
-
-
 Widget buildTextField(String label,
     TextEditingController controller, {
       bool required = false,
@@ -419,7 +198,7 @@ Widget buildTextField(String label,
   }
 
   return Padding(
-    padding: const EdgeInsets.symmetric(vertical: 8.0),
+    padding: EdgeInsets.symmetric(vertical: Dimensions.paddingSizeEight),
     child: ValueListenableBuilder<TextEditingValue>(
       valueListenable: controller,
       builder: (context, value, child) {
@@ -430,12 +209,12 @@ Widget buildTextField(String label,
           decoration: InputDecoration(
             errorText: null,
             errorStyle: kanitRegular.copyWith(
-                fontSize: Dimensions.fontSizeTen),
+                fontSize: Dimensions.fontSizeTextSmall),
             hintText: isLabel ? "Cannot exceed more than 250 words" : null,
             hintStyle: kanitRegular.copyWith(
-                fontSize: Dimensions.fontSizeFourteen),
+                fontSize: Dimensions.fontSizeTextMedium),
             labelStyle: kanitRegular.copyWith(
-              fontSize: Dimensions.fontSizeFourteen,
+              fontSize: Dimensions.fontSizeTextMedium,
               color: (required && isFieldEmpty)
                   ? AppColor.primaryRed
                   : AppColor.black,
@@ -474,7 +253,7 @@ Widget buildTextField(String label,
             FilteringTextInputFormatter.digitsOnly
           ] : [],*/
           style: kanitSemibold.copyWith(
-            fontSize: Dimensions.fontSizeFourteen,
+            fontSize: Dimensions.fontSizeTextLarge,
           ),
           onChanged: (value) {
             if (isDefault && value.isEmpty) {

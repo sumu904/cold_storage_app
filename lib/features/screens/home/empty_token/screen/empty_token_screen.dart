@@ -30,12 +30,12 @@ class EmptyTokenScreen extends StatelessWidget {
         backgroundColor: AppColor.skyBlue,
         leading: IconButton(
           onPressed: () => Get.back(),
-          icon: Icon(Icons.arrow_back_ios_new_outlined, color: AppColor.navyBlue),
+          icon: Icon(Icons.arrow_back_ios_new_outlined, color: AppColor.navyBlue,size: Dimensions.backButtonSize,),
         ),
         title: Text(
             'Empty Token',
           style: kanitBold.copyWith(
-            fontSize: Dimensions.fontSizeTwenty,
+            fontSize: Dimensions.fontSizeAppBarTitle,
             color: AppColor.navyBlue,
           ),
         ),
@@ -44,8 +44,8 @@ class EmptyTokenScreen extends StatelessWidget {
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: Dimensions.paddingSizeTwelve,
-            vertical: Dimensions.paddingSizeTwenty,
+            horizontal: Dimensions.scaffoldPaddingSizeFourteen,
+            vertical: Dimensions.scaffoldPaddingSizeFourteen,
           ),
           child: Column(
             children: [
@@ -55,7 +55,7 @@ class EmptyTokenScreen extends StatelessWidget {
                 icon: Icons.search,
                 iconColor: AppColor.navyBlue,
                 textColor: AppColor.navyBlue.withOpacity(0.81),
-                textSize: Dimensions.fontSizeSixteen,
+                textSize: Dimensions.fontSizeTextLarge,
                 enabledBorderColor: AppColor.navyBlue,
                 focusedBorderColor: AppColor.navyBlue,
                 errorBorderColor: AppColor.primaryRed,
@@ -73,15 +73,19 @@ class EmptyTokenScreen extends StatelessWidget {
                     );
                   } else if (controller.filteredTokenList.isEmpty) {
                     // No data
-                    return Center(child: Text("No pending tokens found."));
+                    return Center(child: Text("No pending tokens found.", style: kanitRegular.copyWith(
+                      fontSize: Dimensions.fontSizeTextLarge,
+                      color: AppColor.navyBlue,
+                    )));
                   } else {
                     return GridView.builder(
-                      padding: const EdgeInsets.all(16),
+                      //padding: EdgeInsets.all(14),
                       itemCount: controller.filteredTokenList.length,
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
-                        crossAxisSpacing: 16,
-                        mainAxisSpacing: 16,
+                        crossAxisSpacing: 20,
+                        mainAxisSpacing: 20,
+                        childAspectRatio: 1.3
                       ),
                       itemBuilder: (context, index) {
                         final token = controller.filteredTokenList[index];
@@ -95,26 +99,26 @@ class EmptyTokenScreen extends StatelessWidget {
                           child: Container(
                             decoration: BoxDecoration(
                               color: AppColor.skyBlue,
-                              border: Border.all(color: AppColor.navyBlue.withOpacity(0.4), width: 1.5),
+                             // border: Border.all(color: AppColor.navyBlue.withOpacity(0.4), width: 1.5),
                               borderRadius: BorderRadius.circular(12),
-                              boxShadow: [
+                              /*boxShadow: [
                                 BoxShadow(
                                   color: Colors.grey.withOpacity(0.2),
                                   spreadRadius: 2,
-                                  blurRadius: 5,
+                                  blurRadius: 2,
                                 ),
-                              ],
+                              ],*/
                             ),
                             child: Padding(
-                              padding: const EdgeInsets.all(Dimensions.paddingSizeTen),
+                              padding: EdgeInsets.all(Dimensions.paddingSizeTen),
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Image.asset("assets/images/unregistered.png", height: 55, width: 55),
-                                  const SizedBox(height: 15),
+                                  Image.asset("assets/images/unregistered.png", height: 40, width: 40),
+                                  SizedBox(height: 15),
                                   Text(
                                     'Token: ${token['token_no'] ?? 'N/A'}',
-                                    style: kanitSemibold.copyWith(fontSize: Dimensions.fontSizeFifteen,color: AppColor.navyBlue),
+                                    style: kanitSemibold.copyWith(fontSize: Dimensions.fontSizeTextLarge,color: AppColor.navyBlue),
                                     textAlign: TextAlign.center,
                                   ),
                                 ],
