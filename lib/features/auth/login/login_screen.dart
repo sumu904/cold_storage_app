@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
 import '../../../common/widgets/custom_button.dart' show CustomButton;
-import '../../../common/widgets/custom_indicator.dart';
 import '../../../common/widgets/custom_textfield.dart';
 import '../../../utils/app_color.dart';
 import '../../../utils/dimensions.dart';
